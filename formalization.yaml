@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Bicolouring Steiner triple systems (Colbourn–Dinitz–Rosa product, Dinitz–Stinson conditions)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the product theorem of Colbourn, Dinitz and Rosa for
+    bicoloured Steiner triple systems and of the necessary conditions of Dinitz and Stinson. A
+    bicolouring of an STS colours the points so that every block receives exactly two colours.
+    bicolourable3_mul (CDR 1999, Theorem 2.4): if there is an (a, b, c)-bicolourable STS(u) with
+    c = max(a, b, c) and c ≤ a + b, and an (x, y, z)-bicolourable STS(v), then there is an
+    (ax + by + cz, ay + bz + cx, az + bx + cy)-bicolourable STS(uv). Dinitz–Stinson Proposition
+    1.2: for a bicoloured STS on v points with colour classes of sizes c_k,
+    3 Σ c_k (c_k − 1) = v (v − 1) (IsSTS.three_mul_sum); no two distinct colour classes have
+    size 2 (not_two_classes_of_size_two); and with three colour classes at most one class size
+    is odd (Bicolourable3.not_two_odd). Four statements. The proof of Theorem 2.4 includes
+    Lemma 2.3 of the article (forbidden latin squares exist when max(a, b, c) ≤ n/2), Ryser's
+    theorem on completing latin arrays, and de Werra's equalized edge colourings of bipartite
+    graphs.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B07", "05C15", "05B15"]
+
+sources:
+  - title: "Bicoloring Steiner Triple Systems"
+    authors:
+      - "Charles J. Colbourn"
+      - "Jeffrey H. Dinitz"
+      - "Alexander Rosa"
+    id: "doi:10.37236/1457"
+    type: "paper"
+    location: "Electronic Journal of Combinatorics 6 (1999), #R25: Theorem 2.4, Lemma 2.3, Proposition 1.4."
+    relationship: "formalizes"
+    note: >-
+      Theorem 2.4 is formalized as stated. Lemma 2.3 is formalized in the direction used by
+      Theorem 2.4 (existence of (a, b, c)-forbidden latin squares when c = max(a, b, c) ≤ a + b);
+      the article's remark that necessity is obvious holds when the three classes are nonempty
+      but not in general ((a, b, c) = (1, 0, 2) admits a forbidden latin square of order 3), so
+      necessity is not stated. Lemma 2.3 is not a separate compared statement. The formalization
+      is by a different author; the article's authors were not involved.
+    license: "CC-BY"
+    author_endorsement: "not-contacted"
+  - title: "A Singular Direct Product for Bicolorable Steiner Triple Systems"
+    authors:
+      - "Jeffrey H. Dinitz"
+      - "Douglas R. Stinson"
+    type: "paper"
+    location: "Author's copy, https://site.uvm.edu/jdinitz/files/2021/04/bicolor2.pdf: Proposition 1.2."
+    relationship: "formalizes"
+    note: >-
+      Proposition 1.2 (divisibility, duplicity, and oddity for three colour classes) is
+      formalized; the singular direct product of the article is not.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A combinatorial theorem with an application to latin rectangles"
+    authors:
+      - "H. J. Ryser"
+    type: "paper"
+    location: "Proceedings of the American Mathematical Society 2 (1951), 550–552."
+    relationship: "formalizes"
+    note: "Ryser's completion theorem for latin arrays (CDR.ryser), used for Lemma 2.3. Not a separate compared statement."
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Balanced schedules"
+    authors:
+      - "D. de Werra"
+    type: "paper"
+    location: "INFOR 9 (1971); the form used by Colbourn–Dinitz–Rosa."
+    relationship: "formalizes"
+    note: "A bipartite graph with b·d edges and maximum degree at most b has a proper b-edge-colouring with every colour used d times (CDR.deWerra). Not a separate compared statement."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-15-000004 (jtraverso/vizing @ 33b2de8)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: partial edge colourings, Kempe changes and the equitable rebalancing of
+      edge colourings are used for Kőnig's and de Werra's theorems. The compared statements use
+      only Mathlib.
+
+status:
+  scope: >-
+    Four statements: CDR Theorem 2.4 and Dinitz–Stinson Proposition 1.2 (1)–(3). Not formalized:
+    the singular direct product of Dinitz–Stinson, the necessity part of CDR Lemma 2.3, and the
+    other constructions of the two articles.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the whole Lean development (CDR/, Konig/), the Challenge/Solution pair and the
+        packaging under the author's direction. Checked with a local build, a comparison of the
+        elaborated Challenge and Solution statements and definitions (pp.all), and #print axioms
+        (Lean v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about a day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    An STS on a finite type is a Finset of 3-element Finsets covering every pair of distinct points
+    exactly once; an (a, b, c)-bicolourable STS(v) is stated on Fin v with colours Fin 3 and class
+    sizes a, b, c in that order. Theorem 2.4 is stated with the conditions a ≤ c, b ≤ c and
+    c ≤ a + b in place of "c = max(a, b, c), c ≤ a + b". Proposition 1.2 (2) is stated for any
+    colour type, (3) for three colour classes.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statements and the definitions against the sources. No independent human review of the
+    formalization has been performed.
+
+alignment:
+  namespace: "CDR"
+  statements:
+    - {source: "Colbourn–Dinitz–Rosa 1999, Theorem 2.4", lean: "CDR.bicolourable3_mul", module: "CDRChallenge", status: "proved"}
+    - {source: "Dinitz–Stinson, Proposition 1.2 (1)", lean: "CDR.IsSTS.three_mul_sum", module: "CDRChallenge", status: "proved"}
+    - {source: "Dinitz–Stinson, Proposition 1.2 (2)", lean: "CDR.not_two_classes_of_size_two", module: "CDRChallenge", status: "proved"}
+    - {source: "Dinitz–Stinson, Proposition 1.2 (3)", lean: "CDR.Bicolourable3.not_two_odd", module: "CDRChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "CDRChallenge",
+  "solution_module": "CDRSolution",
+  "theorem_names": [
+    "CDR.bicolourable3_mul",
+    "CDR.IsSTS.three_mul_sum",
+    "CDR.not_two_classes_of_size_two",
+    "CDR.Bicolourable3.not_two_odd"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

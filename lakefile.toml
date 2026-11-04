@@ -1,6 +1,6 @@
 name = "cdr_bicolouring"
 version = "0.1.0"
-defaultTargets = ["CDR", "Konig"]
+defaultTargets = ["CDR", "Konig", "CDRChallenge", "CDRSolution"]
 requiresModuleSystem = true
 
 [leanOptions]
@@ -23,3 +23,11 @@ globs = ["Konig.+"]
 [[lean_lib]]
 name = "CDR"
 globs = ["CDR.+"]
+
+[[lean_lib]]
+name = "CDRChallenge"
+roots = ["CDRChallenge"]
+
+[[lean_lib]]
+name = "CDRSolution"
+roots = ["CDRSolution"]
